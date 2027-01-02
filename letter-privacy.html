@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy for the five letter tools - BuyAppsOnce</title>
+  <meta name="description" content="What TenantFight, ZoningFight, FightMyHOA, ClaimFighter and TaxFightLetter send, what stays in your browser, and how to delete saved letters.">
+  <link rel="canonical" href="https://buyappsonce.com/letter-privacy.html">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8fafc;color:#0f172a;line-height:1.6}
+    main,footer{max-width:760px;margin:0 auto;padding:1.5rem}
+    h1{font-size:1.7rem;line-height:1.3;margin-bottom:.75rem}
+    h2{font-size:1.2rem;margin:2rem 0 .5rem}
+    p,ul,.scroll{margin:.6rem 0}
+    ul{padding-left:1.25rem}
+    li{margin:.35rem 0}
+    a{color:#2563eb;overflow-wrap:anywhere}
+    .scroll{overflow-x:auto}
+    table{border-collapse:collapse;width:100%;font-size:.95rem;background:#fff}
+    th,td{border:1px solid #e2e8f0;padding:.5rem .6rem;text-align:left;vertical-align:top}
+    footer{color:#64748b;font-size:.95rem;border-top:1px solid #e2e8f0;margin-top:2rem}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacy for the five letter tools</h1>
+  <p>This page covers <a href="https://tenantfight.com/">TenantFight</a>, <a href="https://zoningfight.com/">ZoningFight</a>, <a href="https://hoafight.com/">FightMyHOA</a>, <a href="https://claimfighterapp.com/">ClaimFighter</a> and <a href="https://taxfightletter.com/">TaxFightLetter</a>. It describes what their code does as of January 1, 2027. Questions: <a href="mailto:support@buyappsonce.com">support@buyappsonce.com</a>.</p>
+
+  <h2>In short</h2>
+  <ul>
+    <li>Your answers and letters are saved in your own browser until you delete them.</li>
+    <li>To write and check a letter, your answers go to the tool's server and from there to Anthropic, the company whose AI model writes the letter.</li>
+    <li>Your access code goes to the tool's server and from there to Payhip, which sold it. It is not sent to Anthropic.</li>
+    <li>The tools have no database of answers or letters. Their server logs are described below; in some cases they hold short pieces of a letter.</li>
+    <li>The tools load no analytics or advertising scripts and their code sets no cookies. Their pages load fonts from Google.</li>
+  </ul>
+
+  <h2>What is sent to the tool's server, and when</h2>
+  <p>Filling in the questions sends nothing. Something is sent when you do one of these:</p>
+  <ul>
+    <li><strong>Enter your access code:</strong> the code.</li>
+    <li><strong>Write a letter:</strong> the code and your answers. Both versions of a letter are written this way.</li>
+    <li><strong>Get the checklist</strong> (requested along with the letter):
+      <ul>
+        <li>TenantFight: the code, the state and the type of issue.</li>
+        <li>FightMyHOA: the code, the state, the kind of association and the type of dispute.</li>
+        <li>TaxFightLetter: the code, the state and the type of dispute.</li>
+        <li>ClaimFighter: the code and all your answers.</li>
+        <li>ZoningFight: nothing. The list is already in the page.</li>
+      </ul>
+    </li>
+    <li><strong>Check a letter that an earlier version of the page saved:</strong> the code, the text of that letter and the answers saved with it, plus anything the page asks you to type for the check. This check does not use Anthropic and does not count against your code.</li>
+  </ul>
+
+  <h2>What is sent to Anthropic</h2>
+  <p>The server writes the instructions and adds your answers. What those answers include differs by tool:</p>
+  <div class="scroll"><table>
+    <tr><th>Tool</th><th>Personal details among the answers sent to Anthropic</th></tr>
+    <tr><td>TenantFight</td><td>Your name, mailing address, email and phone number; the rental address; your landlord's name and address; and what you write about the problem.</td></tr>
+    <tr><td>ZoningFight</td><td>Your name and mailing address; the property addresses; and what you write about the zoning matter.</td></tr>
+    <tr><td>FightMyHOA</td><td>Your name and address; the association's name and address; and what you write about the dispute.</td></tr>
+    <tr><td>ClaimFighter</td><td>Your name, mailing address, phone number and email if you fill them in; policy and claim numbers; the insurer or provider; and what you write, which can include health details.</td></tr>
+    <tr><td>TaxFightLetter</td><td>The property address and parcel number; values and what you write about the dispute. What you type in the boxes for your name, mailing address, and phone or email is not sent: it is put into the letter in your browser. Anything you type into another box is sent.</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>The letter.</strong> If a reply is cut off, the request may be sent a second time.</li>
+    <li><strong>A second check of each letter.</strong> After a letter is written, the server sends Anthropic your answers, the list of law it checked and the letter, split into numbered sentences. The reply is a list of sentence numbers. If the first attempt fails quickly it is tried once more.</li>
+    <li><strong>The checklist.</strong> TenantFight sends the state and type of issue; FightMyHOA the state, kind of association and type of dispute; TaxFightLetter the state and type of dispute; ClaimFighter the state, the type of claim and the law rules that fit your answers. ZoningFight sends nothing for a checklist.</li>
+  </ul>
+  <p>What Anthropic publishes about data sent through its API (we cannot check it ourselves):</p>
+  <ul>
+    <li>Retention: "we automatically delete inputs and outputs on our backend within 30 days of receipt or generation, except" in the cases it lists, which include longer keeping of content flagged as breaking its usage policy. <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">How long Anthropic stores data</a>.</li>
+    <li>Training: "By default, we will not use your inputs or outputs from our commercial products" to train its models. <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">Is my data used for model training?</a></li>
+  </ul>
+
+  <h2>What is sent to Payhip</h2>
+  <ul>
+    <li><strong>Buying.</strong> The buy button takes you to payhip.com. Payment happens there, not on the tool's site. See <a href="https://payhip.com/privacy">Payhip's privacy policy</a>.</li>
+    <li><strong>Checking your code.</strong> Each time you send your code, the server asks Payhip whether it is valid, sending the code and the product it is for.</li>
+    <li><strong>Counting uses.</strong> Each request to Anthropic to write a letter version or a checklist adds one to a use count that Payhip keeps for your code. The second check of a letter is not counted separately. If nothing was written, the server may ask Payhip to take the use back. Entering your code and checking a saved letter do not count.</li>
+    <li>Your answers and letters are not sent to Payhip.</li>
+  </ul>
+
+  <h2>What the server keeps in logs</h2>
+  <p>The five sites run on Vercel.</p>
+  <ul>
+    <li><strong>Vercel's own records.</strong> Vercel's <a href="https://vercel.com/docs/logs/runtime">runtime logs</a> show, for requests to the server, details such as the address requested and anything after the "?" in it, and the browser's user agent. Vercel's published retention for those logs depends on the plan: 1 hour on Hobby, 1 day on Pro, 3 days on Enterprise, and 30 days with its Observability Plus add-on. Vercel's <a href="https://vercel.com/legal/privacy-policy">privacy notice</a> says it collects visitors' IP addresses and the location derived from them for its customers' websites.</li>
+    <li><strong>What the tools write to those logs.</strong> Notes such as that a letter failed or a use could not be counted. The tools do not write your access code to the log. Apart from such notes:
+      <ul>
+        <li>TenantFight: the state, and how many sentences were marked.</li>
+        <li>ZoningFight: error messages.</li>
+        <li>FightMyHOA: the state, the type of dispute, up to eight references to law from the letter that are not on its checked list (short pieces of the letter's text, such as a statute number or a case name), and up to 300 characters of an error message.</li>
+        <li>ClaimFighter: how many sentences were marked, and up to 300 characters of an error message.</li>
+        <li>TaxFightLetter: the state, the type of dispute and references to law in the letter that are not on its checked list.</li>
+      </ul>
+    </li>
+    <li><strong>TaxFightLetter only:</strong> the server holds your IP address and the times of your requests in memory to limit them to ten a minute.</li>
+    <li>If a use cannot be counted, the server can send the site owner an alert holding only the tool's name, the time and the type of failure.</li>
+  </ul>
+
+  <h2>What stays in your browser</h2>
+  <p>Each tool saves your answers as you type, your current and previous letter, and what goes with them (marks, your choices, the checklist) in the browser's local storage for that site. Your access code is not saved. Anyone who can use the same browser can open what is saved.</p>
+
+  <h2>How to delete saved letters</h2>
+  <div class="scroll"><table>
+    <tr><th>Tool</th><th>On the site</th></tr>
+    <tr><td>TenantFight</td><td>"Forget my data" (top of the page before you have a letter, and below the letter), then "Delete and start over". Once you have a letter, the button at the top reads "New Letter"; it also deletes your answers and saved letters.</td></tr>
+    <tr><td>ZoningFight</td><td>"Forget my data" at the bottom of the page. "New Letter" does not delete everything: it keeps the last letter as the previous version.</td></tr>
+    <tr><td>FightMyHOA</td><td>"Forget my data" at the bottom of the page, then "Yes, remove". "New Letter" does not delete your saved letter.</td></tr>
+    <tr><td>ClaimFighter</td><td>"Forget my data" on the first page or below the letter. "New Letter" keeps the letter as the previous version.</td></tr>
+    <tr><td>TaxFightLetter</td><td>"Forget my data" on the first page or below the letter. "New Letter" keeps your saved letters.</td></tr>
+  </table></div>
+  <p>You can also use your browser's own setting for clearing the data a site has stored, and choose the tool's address. Deleting removes what is saved in that browser only. It does not remove PDFs you downloaded, text you copied, or what was already sent as described above.</p>
+
+  <h2>Access codes in links</h2>
+  <p>If a link to one of the tools carries your code in its address, the page reads the code, checks it and removes it from the address bar. The address, code included, has reached the server by then, and Vercel's logs can record it. Treat such a link like the code itself. Typing the code into the page does not put it in an address.</p>
+
+  <h2>Other companies' content on the pages</h2>
+  <ul>
+    <li>The tools' pages load fonts from Google (fonts.googleapis.com), so your browser contacts Google when you open them.</li>
+    <li>Links to government and other sites open those sites only when you click them.</li>
+    <li>This page is on buyappsonce.com, hosted by GitHub Pages. GitHub states that a visitor's <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">IP address is logged and stored</a> for security purposes.</li>
+  </ul>
+</main>
+<footer>
+  <p>The Super Simple Software Company · <a href="mailto:support@buyappsonce.com">support@buyappsonce.com</a> · <a href="/">BuyAppsOnce</a></p>
+</footer>
+</body>
+</html>
